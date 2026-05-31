@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nestadia — Executive Summary</title>
+<meta name="description" content="Nestadia is building the trust layer for cross-border property — the regulated financial infrastructure that holds the money, verifies the deal, and stands behind the buyer. Executive summary for pre-seed investors.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root {
+  --forest: #1B4332;
+  --mid:    #2D6A4F;
+  --accent: #40916C;
+  --light:  #95D5B2;
+  --cream:  #FAFAF7;
+  --ink:    #0F172A;
+  --muted:  #475569;
+  --border: #D6E4DC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--forest);
+  border-bottom: 1px solid var(--mid);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-links { display: flex; gap: 0; }
+.nav-links a {
+  font-size: 12px; font-weight: 600; letter-spacing: .05em;
+  color: rgba(255,255,255,.6); text-decoration: none;
+  padding: 0 14px; height: 56px; display: flex; align-items: center;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: #fff; border-bottom-color: var(--light); }
+
+/* SECTIONS */
+section { padding: 5rem 2rem; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::before { content:''; display:inline-block; width:20px; height:2px; background:var(--accent); }
+
+h2 { font-family: Georgia, serif; font-size: clamp(26px,4vw,36px); font-weight: 700; color: var(--forest); line-height: 1.2; margin-bottom: 1.25rem; }
+.lead { font-size: 17px; color: var(--muted); max-width: 680px; line-height: 1.7; }
+
+/* HERO */
+#hero { background: var(--forest); padding: 5.5rem 2rem; position: relative; overflow: hidden; }
+#hero::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,.03) 80px),
+    repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.03) 80px);
+  pointer-events:none;
+}
+.hero-inner { max-width:1040px; margin:0 auto; position:relative; }
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+  border-radius:20px; padding:5px 14px;
+  font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--light); margin-bottom:2rem;
+}
+.hero-headline { font-family:Georgia,serif; font-size:clamp(34px,5.2vw,56px); font-weight:700; color:#fff; line-height:1.12; margin-bottom:1rem; max-width:780px; }
+.hero-tagline { font-family:Georgia,serif; font-style:italic; font-size:18px; color:var(--light); margin-bottom:1.5rem; }
+.hero-subhead { font-size:18px; line-height:1.6; color:rgba(255,255,255,.85); max-width:680px; margin-bottom:2.5rem; }
+.hero-subhead strong { color:#fff; font-weight:700; }
+.hero-stat { border-top:1px solid rgba(255,255,255,.15); padding-top:2rem; display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
+.hero-stat-num { font-family:Georgia,serif; font-size:54px; font-weight:700; color:var(--light); line-height:1; }
+.hero-stat-text { font-size:15px; color:rgba(255,255,255,.72); max-width:320px; line-height:1.5; }
+
+/* PROBLEM */
+#problem { background:#fff; }
+.stat-duo { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:2.5rem 0; }
+.stat-card { background:var(--cream); padding:2.25rem 1.5rem; text-align:center; }
+.stat-card-label { font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--accent); text-transform:uppercase; margin-bottom:.5rem; }
+.stat-card-num { font-family:Georgia,serif; font-size:48px; font-weight:700; color:var(--forest); line-height:1; margin-bottom:.5rem; }
+.stat-card-sub { font-size:12px; color:var(--muted); line-height:1.5; max-width:280px; margin:0 auto; }
+.problem-callout { background:var(--forest); border-radius:8px; padding:2rem; display:flex; align-items:center; gap:2rem; flex-wrap:wrap; }
+.callout-num { font-family:Georgia,serif; font-size:48px; font-weight:700; color:var(--light); white-space:nowrap; line-height:1; }
+.callout-text { font-size:16px; color:rgba(255,255,255,.85); line-height:1.6; flex:1; min-width:240px; }
+.callout-text strong { color:#fff; }
+
+/* VALIDATION */
+#validation { background:var(--cream); }
+.validation-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:2.5rem; }
+.val-card { background:var(--forest); border-radius:8px; padding:2rem 1.5rem; text-align:center; }
+.val-num { font-family:Georgia,serif; font-size:54px; font-weight:700; color:var(--light); line-height:1; margin-bottom:.5rem; }
+.val-label { font-size:13px; color:rgba(255,255,255,.82); line-height:1.5; }
+.validation-source { margin-top:1.25rem; font-size:12px; color:var(--muted); text-align:center; font-style:italic; }
+
+/* WHY NOW */
+#whynow { background:#fff; }
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:2.5rem; }
+.why-card { background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:1.75rem; }
+.why-icon { width:42px; height:42px; background:#D1FAE5; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:1rem; }
+.why-card h3 { font-family:Georgia,serif; font-size:18px; font-weight:700; color:var(--forest); margin-bottom:.5rem; }
+.why-card p { font-size:14px; color:var(--muted); line-height:1.6; }
+
+/* MARKET */
+#market { background:var(--cream); }
+.market-rings { display:flex; align-items:center; justify-content:center; margin:3rem 0; flex-wrap:wrap; }
+.ring { border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:2px solid var(--border); }
+.ring-1 { width:280px; height:280px; background:#E8F5EE; position:relative; z-index:3; }
+.ring-2 { width:220px; height:220px; background:#C7E8D5; position:relative; z-index:4; margin:0 -40px; }
+.ring-3 { width:160px; height:160px; background:var(--forest); position:relative; z-index:5; }
+.ring-label { font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+.ring-1 .ring-label { color:var(--accent); } .ring-2 .ring-label { color:var(--mid); } .ring-3 .ring-label { color:var(--light); }
+.ring-num { font-family:Georgia,serif; font-weight:700; line-height:1; }
+.ring-1 .ring-num { font-size:28px; color:var(--forest); } .ring-2 .ring-num { font-size:22px; color:var(--forest); } .ring-3 .ring-num { font-size:18px; color:#fff; }
+.ring-desc { font-size:10px; margin-top:4px; }
+.ring-1 .ring-desc { color:var(--muted); } .ring-2 .ring-desc { color:var(--mid); } .ring-3 .ring-desc { color:rgba(255,255,255,.75); }
+.market-note { text-align:center; font-size:12px; color:var(--muted); margin-top:1.5rem; font-style:italic; }
+
+/* PLATFORM — merged Solution + Lifecycle */
+#platform { background:var(--forest); }
+#platform .section-label { color:var(--light); }
+#platform .section-label::before { background:var(--light); }
+#platform h2 { color:#fff; }
+#platform .lead { color:rgba(255,255,255,.82); }
+#platform .lead strong { color:#fff; font-weight:600; }
+
+.lifecycle-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:3rem; align-items:start; }
+.lc-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:1.75rem; }
+.lc-card.featured { background:rgba(255,255,255,.10); border-color:rgba(149,213,178,.45); }
+.lc-phase { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--light); margin-bottom:.5rem; }
+.lc-card h3 { font-family:Georgia,serif; font-size:18px; font-weight:700; color:#fff; margin-bottom:1rem; }
+.lc-items { list-style:none; }
+.lc-items li { font-size:13px; color:rgba(255,255,255,.78); padding:7px 0; border-bottom:1px solid rgba(255,255,255,.1); display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+.lc-items li:last-child { border-bottom:none; }
+.lc-dot { width:6px; height:6px; border-radius:50%; background:var(--light); flex-shrink:0; margin-top:7px; }
+
+.platform-closer {
+  margin-top:2.5rem; padding:1.5rem 1.75rem;
+  background:rgba(0,0,0,.18); border-left:3px solid var(--light);
+  border-radius:0 8px 8px 0;
+  font-size:15px; color:rgba(255,255,255,.92); line-height:1.65;
+}
+.platform-closer strong { color:var(--light); font-weight:700; }
+
+/* FOOTER */
+footer { background:#0D2B1F; padding:3rem 2rem; text-align:center; }
+.footer-logo { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:1rem; }
+.footer-tagline { font-family:Georgia, serif; font-style:italic; font-size:14px; color:var(--light); margin-bottom:1.5rem; }
+.footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:1.5rem; flex-wrap:wrap; }
+.footer-links a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; transition:color .2s; }
+.footer-links a:hover { color:rgba(255,255,255,.8); }
+.footer-copy { font-size:11px; color:rgba(255,255,255,.28); max-width:700px; margin:0 auto; line-height:1.6; }
+
+/* SCROLL REVEAL */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+
+@media (max-width:768px) {
+  nav { padding:0 1rem; } .nav-links { display:none; } section { padding:3.5rem 1.25rem; }
+  .stat-duo, .why-grid, .lifecycle-grid, .validation-stats { grid-template-columns:1fr; }
+  .market-rings { flex-direction:column; } .ring-2 { margin:-30px 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg viewBox="0 0 260 52" width="160" height="32" aria-label="Nestadia">
+      <g transform="translate(0,3)"><path d="M 6,42 L 6,6 L 11,6 L 11,16 L 23,3 L 35,16 L 35,42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="48" y="38" font-family="Georgia,'Times New Roman',serif" font-size="28" font-weight="700" fill="#fff" letter-spacing="1.5">NESTADIA</text>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#validation">Validation</a>
+    <a href="#whynow">Why Now</a>
+    <a href="#market">Market</a>
+    <a href="#platform">Platform</a>
+  </div>
+</nav>
+
+<!-- 1 · HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Executive Summary &middot; nestadia.net/exec-summary</div>
+    <h1 class="hero-headline">The trust layer for cross-border property.</h1>
+    <p class="hero-tagline">Securely Rooted, Wherever You Are.</p>
+    <p class="hero-subhead">Diaspora buyers send <strong>$100B</strong> home every year. <strong>$15B is lost to fraud.</strong> We're building the trust layer that unlocks the rest.</p>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$54B</div>
+      <div class="hero-stat-text">addressable in Phase 1 — Ghana &middot; Kenya &middot; Nigeria</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label reveal">The Problem</div>
+    <h2 class="reveal">Demand isn't broken. Trust is.</h2>
+    <p class="lead reveal">157 million diaspora buyers want to invest at home. The capital is there. The infrastructure to move it safely isn't.</p>
+    <div class="stat-duo reveal">
+      <div class="stat-card">
+        <div class="stat-card-label">Addressable Capital</div>
+        <div class="stat-card-num">$54B</div>
+        <div class="stat-card-sub">Diaspora capital flowing to property &middot; top 10 corridors &middot; annually</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Lost to Fraud</div>
+        <div class="stat-card-num">$15B+</div>
+        <div class="stat-card-sub">Blocked or lost in cross-border property fraud every year</div>
+      </div>
+    </div>
+    <div class="problem-callout reveal">
+      <div class="callout-num">28%</div>
+      <div class="callout-text">When <strong>nearly a third of capital evaporates</strong>, legitimate developers can't raise and legitimate buyers won't transact. The market freezes — and demand goes unmet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · VALIDATION -->
+<section id="validation">
+  <div class="container">
+    <div class="section-label reveal">Validated Demand</div>
+    <h2 class="reveal">We tested willingness to pay before we wrote code.</h2>
+    <p class="lead reveal">n=400 diaspora buyers across three generational cohorts. March 2026.</p>
+    <div class="validation-stats">
+      <div class="val-card reveal reveal-delay-1">
+        <div class="val-num">71%</div>
+        <div class="val-label">of diaspora buyers would pay up to 4% for a trust-verified platform</div>
+      </div>
+      <div class="val-card reveal reveal-delay-2">
+        <div class="val-num">86%</div>
+        <div class="val-label">among Gen Z and Millennial respondents — the highest-growth buyer cohort</div>
+      </div>
+      <div class="val-card reveal reveal-delay-3">
+        <div class="val-num">400</div>
+        <div class="val-label">African diaspora respondents surveyed across East &amp; West Africa corridors</div>
+      </div>
+    </div>
+    <p class="validation-source reveal">Survey methodology: n=400 &middot; three generational cohorts &middot; March 2026</p>
+  </div>
+</section>
+
+<!-- 4 · WHY NOW -->
+<section id="whynow">
+  <div class="container">
+    <div class="section-label reveal">Why Now</div>
+    <h2 class="reveal">Three forces just converged for the first time.</h2>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🏛️</div>
+        <h3>Policy</h3>
+        <p>Ghana's Year of Return and Kenya's diaspora strategy made diaspora property a national priority. GREDA, the Ghana Housing Expo 2026, and Kenya CBK are actively inviting verified platforms to formalize the corridor.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🌐</div>
+        <h3>Behavior</h3>
+        <p>Post-COVID, diaspora buyers expect to transact digitally. The legacy "ask your cousin to walk the site" model is dead — but trusted digital tools for high-trust-gap markets don't exist yet.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">⚡</div>
+        <h3>Rails</h3>
+        <p>Flutterwave, Paystack, and Cross River Bank APIs now enable real-time conditional-release escrow flows. This was technically impossible three years ago.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · MARKET -->
+<section id="market">
+  <div class="container">
+    <div class="section-label reveal">Market Opportunity</div>
+    <h2 class="reveal">A $100B+ market with no trust infrastructure.</h2>
+    <p class="lead reveal">Cross-border real estate platform serving the top 10 diaspora remittance corridors.</p>
+    <div class="market-rings reveal">
+      <div class="ring ring-1">
+        <div class="ring-label">TAM</div>
+        <div class="ring-num">$102.75B</div>
+        <div class="ring-desc">Global diaspora<br>real estate</div>
+      </div>
+      <div class="ring ring-2">
+        <div class="ring-label">SAM</div>
+        <div class="ring-num">$54B</div>
+        <div class="ring-desc">Top 10<br>corridors</div>
+      </div>
+      <div class="ring ring-3">
+        <div class="ring-label">Launch</div>
+        <div class="ring-num" style="font-size:14px;">GH &middot; KE &middot; NG</div>
+        <div class="ring-desc">Phase 1</div>
+      </div>
+    </div>
+    <p class="market-note reveal">Sources: World Bank 2024 &middot; IFAD/KNOMAD &middot; Kenya CBK 2025</p>
+  </div>
+</section>
+
+<!-- 6 · PLATFORM (Solution + Lifecycle merged) -->
+<section id="platform">
+  <div class="container">
+    <div class="section-label reveal">The Platform</div>
+    <h2 class="reveal">The regulated financial layer for cross-border property.</h2>
+    <p class="lead reveal"><strong>Anyone can list a property.</strong> We're building toward something harder: the licensed financial layer that holds the money, verifies the deal, and stands behind the buyer.</p>
+
+    <div class="lifecycle-grid">
+      <div class="lc-card featured reveal reveal-delay-1">
+        <div class="lc-phase">Phase 1 &middot; In Build &middot; MVP</div>
+        <h3>Purchase Trust</h3>
+        <ul class="lc-items">
+          <li><span class="lc-dot"></span>Dual-jurisdiction regulatory architecture — US money transmission licensing path mapped; destination-side regulated trust account model designed</li>
+          <li><span class="lc-dot"></span>Conditional-release escrow — funds released in increments only when independently verified milestones are met</li>
+          <li><span class="lc-dot"></span>Buyer Protection Program — snag holdback, protection reserve, subrogation &amp; recovery, arbitration backstop</li>
+          <li><span class="lc-dot"></span>Verified inspector network — 100-point inspection protocol designed; GPS-tagged, title-verified, risk-scored</li>
+        </ul>
+      </div>
+      <div class="lc-card reveal reveal-delay-2">
+        <div class="lc-phase">Phase 2 &middot; Series A</div>
+        <h3>Ownership Trust</h3>
+        <ul class="lc-items">
+          <li><span class="lc-dot"></span>Certified property-manager network</li>
+          <li><span class="lc-dot"></span>Tenant verification &amp; rent collection</li>
+          <li><span class="lc-dot"></span>Maintenance &amp; inspection monitoring</li>
+          <li><span class="lc-dot"></span>Owner dashboard &amp; alerts</li>
+          <li><span class="lc-dot"></span>Insurance partner integrations</li>
+        </ul>
+      </div>
+      <div class="lc-card reveal reveal-delay-3">
+        <div class="lc-phase">Phase 3 &middot; Series B+</div>
+        <h3>Wealth Trust</h3>
+        <ul class="lc-items">
+          <li><span class="lc-dot"></span>Cross-border tax filing partners</li>
+          <li><span class="lc-dot"></span>Mortgage origination &amp; refi</li>
+          <li><span class="lc-dot"></span>Equity release &amp; rental repatriation</li>
+          <li><span class="lc-dot"></span>Resale marketplace</li>
+          <li><span class="lc-dot"></span>Estate &amp; legacy planning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="platform-closer reveal">
+      <strong>MVP in build.</strong> First transactions in the Ghana corridor, then Kenya and Nigeria. Pre-seed round funds the regulatory filings, inspector network buildout, and beachhead launch.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 260 52" width="140" height="28" aria-label="Nestadia">
+      <g transform="translate(0,3)"><path d="M 6,42 L 6,6 L 11,6 L 11,16 L 23,3 L 35,16 L 35,42" fill="none" stroke="#95D5B2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="48" y="38" font-family="Georgia,'Times New Roman',serif" font-size="28" font-weight="700" fill="#95D5B2" letter-spacing="1.5">NESTADIA</text>
+    </svg>
+  </div>
+  <p class="footer-tagline">Securely Rooted, Wherever You Are.</p>
+  <div class="footer-links">
+    <a href="#problem">Problem</a>
+    <a href="#validation">Validation</a>
+    <a href="#whynow">Why Now</a>
+    <a href="#market">Market</a>
+    <a href="#platform">Platform</a>
+    <a href="/prototype">Prototype</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Nestadia &middot; nestadia.net/exec-summary &middot; This overview is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
